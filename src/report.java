@@ -1,171 +1,126 @@
 import java.util.Scanner;
 
 public class report extends base {
+
     public void start(Scanner sc) {
-        String[] category_sty_lost = {"Identification & Cards", "Electronics", "School Supplies", "Containers & Bottles", "Personal Accessories", "Clothing Items", "Miscellaneous"};
 
-        System.out.print("Item name: ");
+        String[] categories = {
+                "Identification & Cards",
+                "Electronics",
+                "School Supplies",
+                "Containers & Bottles",
+                "Personal Accessories",
+                "Clothing Items",
+                "Miscellaneous"
+        };
+
+        // Item name
+        System.out.print("Item Name: ");
         String name = sc.nextLine();
-        while (true) {
-            if (name.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Name: ");
-                name = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (name.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Name: ");
+            name = sc.nextLine();
         }
-        setItem_name_lost(name);
 
-        int k = 1;
-        for (String s : category_sty_lost) {
-            System.out.println(k + " " + s);
-            k++;
+        // Category selection
+        for (int i = 0; i < categories.length; i++) {
+            System.out.println((i + 1) + ". " + categories[i]);
         }
 
         System.out.print("Item Category (1-7): ");
-        // validate integer input
         while (!sc.hasNextInt()) {
-            System.out.println("Please enter a number 1-7.");
-            sc.next(); // consume invalid token
+            System.out.print("Please enter a number 1-7: ");
+            sc.next();
         }
-        int category = sc.nextInt();
-        sc.nextLine(); // consume newline after nextInt()
 
-        if  (category == 1) {
-            setIdentification_card_lost("Identification & Cards");
-            setItem_Category_lost("Identification & Cards");
-        }
-        else if (category == 2) {
-            setElectronics_lost("Electronics");
-            setItem_Category_lost("Electronics");
-        }
-        else if (category == 3) {
-            setSchool_Supplies_lost("School Supplies");
-            setItem_Category_lost("School Supplies");
-        }
-        else if (category == 4) {
-            setContainers_Bottles_lost("Containers & Bottles");
-            setItem_Category_lost("Containers & Bottles");
-        }
-        else if (category == 5) {
-            setPersonal_Accessories_lost("Personal Accessories");
-            setItem_Category_lost("Personal Accessories");
-        }
-        else if (category == 6) {
-            setClothing_Items_lost("Clothing Items");
-            setItem_Category_lost("Clothing Items");
-        }
-        else if (category == 7) {
-            setMiscellaneous_lost("Miscellaneous");
-            setItem_Category_lost("Miscellaneous");
-        } else {
+        int catIndex = sc.nextInt();
+        sc.nextLine();
+
+        if (catIndex < 1 || catIndex > categories.length) {
             System.out.println("Invalid category selected.");
+            return;
         }
 
+        String category = categories[catIndex - 1];
+
+        // Description
         System.out.print("Description / Details: ");
         String description = sc.nextLine();
-        while (true) {
-            if (description.trim().isEmpty()) {
-                System.out.print("You entered nothing. Description / Details: ");
-                description = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (description.trim().isEmpty()) {
+            System.out.print("You entered nothing. Description / Details: ");
+            description = sc.nextLine();
         }
-        setDescription_lost(description);
 
-        System.out.print("Item color: ");
+        // Color
+        System.out.print("Item Color: ");
         String color = sc.nextLine();
-        while (true) {
-            if (color.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item color: ");
-                color = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (color.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Color: ");
+            color = sc.nextLine();
         }
-        setColor_lost(color);
 
-        System.out.println("Item Brand: ");
+        // Brand
+        System.out.print("Item Brand: ");
         String brand = sc.nextLine();
-        while (true) {
-            if (brand.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Brand: ");
-                brand = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (brand.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Brand: ");
+            brand = sc.nextLine();
         }
-        setBrand_lost(brand);
 
+        // When lost
         System.out.print("When It Was Lost: ");
         String when = sc.nextLine();
-        while (true) {
-            if (when.trim().isEmpty()) {
-                System.out.print("You entered nothing. When It Was Lost: ");
-                when = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (when.trim().isEmpty()) {
+            System.out.print("You entered nothing. When It Was Lost: ");
+            when = sc.nextLine();
         }
-        setWhen(when);
 
-        System.out.print("Where It Was Lost ");
+        // Where lost
+        System.out.print("Where It Was Lost: ");
         String where = sc.nextLine();
-        while (true) {
-            if (where.trim().isEmpty()) {
-                System.out.print("You entered nothing. Where It Was Lost: ");
-                where = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (where.trim().isEmpty()) {
+            System.out.print("You entered nothing. Where It Was Lost: ");
+            where = sc.nextLine();
         }
-        setWhere(where);
 
-        System.out.println("Student Name: ");
+        // Student name
+        System.out.print("Student Name: ");
         String student = sc.nextLine();
-        while (true) {
-            if (student.trim().isEmpty()) {
-                System.out.print("You entered nothing. Student Name: ");
-                student = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (student.trim().isEmpty()) {
+            System.out.print("You entered nothing. Student Name: ");
+            student = sc.nextLine();
         }
-        setStudent_Name_lost(student);
 
-        System.out.print("Student sr-code: ");
+        // SR code
+        System.out.print("Student SR-Code: ");
         String srCode = sc.nextLine();
-        while (true) {
-            if (srCode.trim().isEmpty()) {
-                System.out.print("You entered nothing. Student sr-code: ");
-                srCode = sc.nextLine();
-            }
-            else  {
-                break;
-            }
+        while (srCode.trim().isEmpty()) {
+            System.out.print("You entered nothing. Student SR-Code: ");
+            srCode = sc.nextLine();
         }
-        setSR_code_lost(srCode);
 
-        System.out.print("G-suite: ");
-        String g_suite = sc.nextLine();
-        while (true) {
-            if (g_suite.trim().isEmpty()) {
-                System.out.print("You entered nothing. G-suite: ");
-                g_suite = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        // G-suite
+        System.out.print("G-Suite: ");
+        String gSuite = sc.nextLine();
+        while (gSuite.trim().isEmpty()) {
+            System.out.print("You entered nothing. G-Suite: ");
+            gSuite = sc.nextLine();
         }
-        setG_suite_lost(g_suite);
 
+        // ✅ ADD LOST ITEM SAFELY (ONE METHOD)
+        addLostItem(
+                name,
+                category,
+                description,
+                color,
+                brand,
+                when,
+                where,
+                student,
+                srCode,
+                gSuite
+        );
+
+        System.out.println("✔ Lost item successfully reported.");
     }
 }

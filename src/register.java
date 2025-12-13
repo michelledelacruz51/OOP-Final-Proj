@@ -1,173 +1,125 @@
 import java.util.Scanner;
 
 public class register extends base {
+
     public void start(Scanner sc) {
 
-        String[] category_sty = {"Identification & Cards", "Electronics", "School Supplies", "Containers & Bottles", "Personal Accessories", "Clothing Items", "Miscellaneous"};
+        String[] categories = {
+                "Identification & Cards",
+                "Electronics",
+                "School Supplies",
+                "Containers & Bottles",
+                "Personal Accessories",
+                "Clothing Items",
+                "Miscellaneous"
+        };
 
+        // Item name
         System.out.print("Item Name: ");
         String name = sc.nextLine();
-        // if name is empty because of leftover newline, prompt again
-        while (true) {
-            if (name.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Name: ");
-                name = sc.nextLine();
-            }
-            else  {
-                break;
-            }
+        while (name.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Name: ");
+            name = sc.nextLine();
         }
-        setItem_name(name);
 
-        int y = 1;
-        for (String s : category_sty) {
-            System.out.println(y + " " + s);
-            y++;
+        // Category selection
+        for (int i = 0; i < categories.length; i++) {
+            System.out.println((i + 1) + ". " + categories[i]);
         }
 
         System.out.print("Item Category (1-7): ");
-        // validate integer input
         while (!sc.hasNextInt()) {
-            System.out.println("Please enter a number 1-7.");
-            sc.next(); // consume invalid token
+            System.out.print("Please enter a number 1-7: ");
+            sc.next();
         }
-        int category = sc.nextInt();
-        sc.nextLine(); // consume newline after nextInt()
 
-        if  (category == 1) {
-            setIdentification_card("Identification & Cards");
-            setCategory("Identification & Cards");
-        }
-        else if (category == 2) {
-            setElectronics("Electronics");
-            setCategory("Electronics");
-        }
-        else if (category == 3) {
-            setSchool_Supplies("School Supplies");
-            setCategory("School Supplies");
-        }
-        else if (category == 4) {
-            setContainers_Bottles("Containers & Bottles");
-            setCategory("Containers & Bottles");
-        }
-        else if (category == 5) {
-            setPersonal_Accessories("Personal Accessories");
-            setCategory("Personal Accessories");
-        }
-        else if (category == 6) {
-            setClothing_Items("Clothing Items");
-            setCategory("Clothing Items");
-        }
-        else if (category == 7) {
-            setMiscellaneous("Miscellaneous");
-            setCategory("Miscellaneous");
-        } else {
+        int catIndex = sc.nextInt();
+        sc.nextLine();
+
+        if (catIndex < 1 || catIndex > categories.length) {
             System.out.println("Invalid category selected.");
+            return;
         }
 
+        String category = categories[catIndex - 1];
+
+        // Description
         System.out.print("Item Description: ");
         String description = sc.nextLine();
-        while (true) {
-            if (description.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Description: ");
-                description = sc.nextLine();
-            }
-            else   {
-                break;
-            }
+        while (description.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Description: ");
+            description = sc.nextLine();
         }
-        setDescription(description);
 
+        // Color
         System.out.print("Item Color: ");
         String color = sc.nextLine();
-        while (true) {
-            if (color.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Color: ");
-                color = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (color.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Color: ");
+            color = sc.nextLine();
         }
-        setItem_Color(color);
 
-        System.out.print("Item brand: ");
+        // Brand
+        System.out.print("Item Brand: ");
         String brand = sc.nextLine();
-        while (true) {
-            if (brand.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Brand: ");
-                brand = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        while (brand.trim().isEmpty()) {
+            System.out.print("You entered nothing. Item Brand: ");
+            brand = sc.nextLine();
         }
-        setItem_Brand(brand);
 
-        System.out.print("Item Distinguishing: ");
-        String distinguishing = sc.nextLine();
-        while (true) {
-            if (distinguishing.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Distinguishing: ");
-                distinguishing = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        // Distinguishing marks
+        System.out.print("Item Distinguishing Marks: ");
+        String marks = sc.nextLine();
+        while (marks.trim().isEmpty()) {
+            System.out.print("You entered nothing. Distinguishing Marks: ");
+            marks = sc.nextLine();
         }
-        setItem_Distinguishing_Marks(distinguishing);
 
-        System.out.print("Item date found: ");
-        String date = sc.nextLine();
-        while (true) {
-            if (date.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Date: ");
-                date = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        // Found date
+        System.out.print("Date Found: ");
+        String foundDate = sc.nextLine();
+        while (foundDate.trim().isEmpty()) {
+            System.out.print("You entered nothing. Date Found: ");
+            foundDate = sc.nextLine();
         }
-        setFound_Date(date);
 
-        System.out.print("Item Location found: ");
-        String location = sc.nextLine();
-        while (true) {
-            if (location.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Location: ");
-                location = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        // Found location
+        System.out.print("Location Found: ");
+        String foundLocation = sc.nextLine();
+        while (foundLocation.trim().isEmpty()) {
+            System.out.print("You entered nothing. Location Found: ");
+            foundLocation = sc.nextLine();
         }
-        setFound_Location(location);
 
-        System.out.print("storage location: ");
-        String storage_location = sc.nextLine();
-        while (true) {
-            if (storage_location.trim().isEmpty()) {
-                System.out.print("You entered nothing. Item Storage: ");
-                storage_location = sc.nextLine();
-            }
-            else {
-                break;
-            }
+        // Storage location
+        System.out.print("Storage Location: ");
+        String storageLocation = sc.nextLine();
+        while (storageLocation.trim().isEmpty()) {
+            System.out.print("You entered nothing. Storage Location: ");
+            storageLocation = sc.nextLine();
         }
-        setStorage_Location(storage_location);
 
-        System.out.print("Set a verification question for this item: ");
-        String q = sc.nextLine();
-        setVerificationQuestion(q);
+        // Verification
+        System.out.print("Verification Question: ");
+        String question = sc.nextLine();
 
-        System.out.print("Answer to the verification question: ");
-        String a = sc.nextLine();
-        setVerificationAnswer(a);
+        System.out.print("Verification Answer: ");
+        String answer = sc.nextLine();
 
-        // Item is available for claim
-        setClaimStatus("Available");
-        setClaimantName("None");
+        addFoundItem(
+                name,
+                category,
+                description,
+                color,
+                brand,
+                marks,
+                foundDate,
+                foundLocation,
+                storageLocation,
+                question,
+                answer
+        );
+
+        System.out.println("✔ Item successfully registered.");
     }
-
 }
-
